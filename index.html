@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Georgetown Attendance Tracker</title>
+    <link rel="stylesheet" href="style.css"/>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div>
+          <h1>Georgetown Attendance Tracker</h1>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button id="navHomeBtn" class="btn ghost">Home</button>
+        <button id="navHistoryBtn" class="btn">View Past Records</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!--Home Screen-->
+      <section id="homeScreen" class="screen">
+        <div class="grid">
+          <!-- Left: Class + Students -->
+          <div class="card">
+            <h2>Class / Section</h2>
+
+            <div class="row">
+              <div class="field grow">
+                <label for="classSelect">Select class</label>
+                <select id="classSelect"></select>
+              </div>
+              <button id="newClassBtn" class="btn ghost">+ New</button>
+            </div>
+
+            <div id="newClassPanel" class="panel hidden">
+              <div class="row">
+                <div class="field grow">
+                  <label for="newClassName">New class name</label>
+                  <input id="newClassName" type="text" placeholder="e.g., CS 1100 - Section A"/>
+                </div>
+                <button id="createClassBtn" class="btn">Create</button>
+              </div>
+            </div>
+
+            <hr class="sep"/>
+
+            <h2>Add Student</h2>
+
+            <div class="row">
+              <div class="field grow">
+                <label for="studentName">Name (required)</label>
+                <input id="studentName" type="text" placeholder="e.g., Jake Park"/>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field grow">
+                <label for="studentEmail">Email (required)</label>
+                <input id="studentEmail" type="email" placeholder="e.g., jp2282@georgetown.edu"/>
+              </div>
+              <button id="addStudentBtn" class="btn">Add</button>
+            </div>
+
+            <div id="studentsSummary" class="summary"></div>
+
+            <h3 class="mt">Students</h3>
+            <div id="studentsList" class="list"></div>
+          </div>
+
+          <!-- Right: Take attendance -->
+          <div class="card">
+            <h2>Take Attendance</h2>
+
+            <div class="row">
+              <div class="field">
+                <label for="attendanceDate">Date</label>
+                <input id="attendanceDate" type="date"/>
+              </div>
+              <button id="markAllPresentBtn" class="btn ghost">Mark all present</button>
+            </div>
+
+            <div id="attendanceList" class="attendance-list"></div>
+
+            <div class="row end mt">
+              <button id="saveAttendanceBtn" class="btn">Save Attendance</button>
+            </div>
+
+            <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+            <div class="note mt">
+              <strong>Note:</strong> Data is stored in memory only. Refreshing the page resets everything.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- History Screen -->
+      <section id="historyScreen" class="screen hidden">
+        <div class="card">
+          <div class="row between">
+            <div>
+              <h2>Past Attendance Records</h2>
+              <p class="subtle">Review saved attendance by class and date.</p>
+            </div>
+            <button id="backToHomeBtn" class="btn ghost">← Back to Home</button>
+          </div>
+
+          <div class="row mt">
+            <div class="field">
+              <label for="historyClassSelect">Class</label>
+              <select id="historyClassSelect"></select>
+            </div>
+            <div class="field grow">
+              <label for="historyFilter">Filter by date (optional)</label>
+              <input id="historyFilter" type="date"/>
+            </div>
+            <button id="clearHistoryFilterBtn" class="btn ghost">Clear</button>
+          </div>
+
+          <hr class="sep"/>
+
+          <div id="historyList" class="history"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Jake Park Bootcamp Final Project — Attendance Tracker (HTML/CSS/JS)
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
